@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Little Learners</string>
+
+    <!-- common actions -->
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_save">Save</string>
+    <string name="action_start">Start</string>
+    <string name="action_home">Home</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_confirm">Yes, continue</string>
+    <string name="minutes_short">%1$d min</string>
+
+    <!-- splash / onboarding -->
+    <string name="splash_failed">Something went wrong while loading lessons: %1$s</string>
+    <string name="onboarding_welcome_title">Welcome to Little Learners!</string>
+    <string name="onboarding_welcome_body">Your child will learn English and Urdu with pictures, sounds and their own voice – together with Hoot the owl.</string>
+    <string name="onboarding_for_parents">A few quick steps for grown-ups</string>
+    <string name="onboarding_privacy_title">Our privacy promise</string>
+    <string name="onboarding_language_title">Which language should the app use?</string>
+    <string name="onboarding_limit_title">How long can your child learn each day?</string>
+    <string name="onboarding_limit_body">When the time is up, Hoot suggests a break. You can change this any time in Parent Settings.</string>
+    <string name="onboarding_gate_body">Parent areas are protected by a grown-up question, so children can\'t change settings.</string>
+    <string name="onboarding_add_child">Add your child</string>
+
+    <string name="privacy_point_offline">Works completely offline – the app has no internet permission.</string>
+    <string name="privacy_point_no_account">No accounts, no sign-in, no cloud.</string>
+    <string name="privacy_point_mic">The microphone is only used when your child taps the microphone button.</string>
+    <string name="privacy_point_no_audio_saved">Voice recordings are processed on this device and never saved or sent anywhere.</string>
+    <string name="privacy_point_no_ads">No adverts, no tracking, no links out of the app.</string>
+    <string name="privacy_point_local_data">Progress is stored only on this device. You can export or delete it at any time.</string>
+
+    <!-- parental gate -->
+    <string name="gate_title">Grown-ups only</string>
+    <string name="gate_wrong">Not quite – please try again.</string>
+
+    <!-- profiles -->
+    <string name="profiles_title">Who is learning?</string>
+    <string name="profiles_who">Hello! Tap your picture to start.</string>
+    <string name="profiles_add">Add a child</string>
+    <string name="profile_create_title">New learner</string>
+    <string name="profile_edit_title">Edit learner</string>
+    <string name="profile_name">Child\'s name</string>
+    <string name="profile_avatar">Choose a picture</string>
+    <string name="profile_age">Age</string>
+    <string name="profile_age_value">Age %1$d</string>
+    <string name="profile_language">Learning language</string>
+    <string name="manage_profiles_title">Child profiles</string>
+    <string name="confirm_delete_child_title">Delete %1$s?</string>
+    <string name="confirm_delete_child_body">This permanently deletes the profile and all of its progress, history and rewards from this device.</string>
+    <string name="confirm_reset_child_title">Reset progress for %1$s?</string>
+    <string name="confirm_reset_child_body">Stars, rewards and learning history will be removed. The profile stays.</string>
+
+    <!-- language -->
+    <string name="language_title">Language</string>
+    <string name="language_prompt">Choose your language!</string>
+
+    <!-- home -->
+    <string name="parent_area">Parent area</string>
+    <string name="home_greeting">Hi %1$s! What shall we learn today?</string>
+    <string name="home_surprise">Surprise mix</string>
+    <string name="home_all">All topics</string>
+    <string name="break_title">Time for a break!</string>
+    <string name="break_body">You learned so much today. Let\'s play again tomorrow!</string>
+    <string name="break_parent_unlock">Grown-up: allow %1$d more minutes</string>
+    <string name="categories_title">All topics</string>
+    <string name="categories_all">All (%1$d)</string>
+
+    <!-- category configuration -->
+    <string name="config_questions">Number of questions</string>
+    <string name="config_difficulty">Difficulty</string>
+    <string name="config_range">Numbers</string>
+    <string name="config_custom_range">Or choose your own range:</string>
+    <string name="config_language">Language</string>
+    <string name="config_practice">Practice</string>
+    <string name="config_revision">Revision (%1$d)</string>
+    <string name="config_voice_on">🎤 Speaking answers is available offline for this language.</string>
+    <string name="config_voice_off">👆 Speaking isn\'t available offline for this language on this device – your child will listen and tap answers instead.</string>
+    <string name="difficulty_easy">Easy</string>
+    <string name="difficulty_medium">Medium</string>
+    <string name="difficulty_hard">Hard</string>
+
+    <!-- learning -->
+    <string name="learning_question_progress">%1$d / %2$d</string>
+    <string name="learning_listen">Listen</string>
+    <string name="learning_tap_to_speak">Tap the microphone and say your answer</string>
+    <string name="learning_listening">I\'m listening…</string>
+    <string name="learning_done">Done</string>
+    <string name="learning_cancel">Cancel</string>
+    <string name="learning_tap_instead">Tap the answer instead</string>
+    <string name="learning_try_again">Try again</string>
+    <string name="learning_next">Next</string>
+    <string name="learning_i_heard">I heard: \"%1$s\"</string>
+    <string name="learning_empty">There is nothing to practise here yet.</string>
+    <string name="learning_mic_blocked">The microphone is off, so we\'ll tap our answers. A grown-up can switch it on in Parent Settings.</string>
+    <string name="learning_mic_rationale_title">Hoot wants to hear you!</string>
+    <string name="learning_mic_rationale_body">Ask a grown-up to tap \"Allow\" so you can say your answers. Your voice stays on this device.</string>
+    <string name="learning_mic_allow">Ask again</string>
+
+    <!-- results -->
+    <string name="results_title">Well done!</string>
+    <string name="results_attempted">Questions answered</string>
+    <string name="results_correct">Correct answers</string>
+    <string name="results_retries">Extra tries</string>
+    <string name="results_stars">Stars earned</string>
+    <string name="results_progress">Topic progress</string>
+    <string name="results_new_rewards">New rewards!</string>
+    <string name="results_play_again">Play again</string>
+
+    <!-- rewards -->
+    <string name="rewards_title">My rewards</string>
+    <string name="rewards_owl">You have collected %1$d rewards. Amazing!</string>
+    <string name="rewards_next_milestone">Next goal: %1$d stars</string>
+    <string name="rewards_stickers">Stickers</string>
+    <string name="rewards_badges">Badges</string>
+    <string name="rewards_trophies">Trophies</string>
+    <string name="rewards_milestones">Star milestones</string>
+
+    <!-- parent dashboard -->
+    <string name="parent_dashboard_title">Parent dashboard</string>
+    <string name="parent_no_data">No learning yet – start a session to see progress here.</string>
+    <string name="parent_summary">Summary</string>
+    <string name="parent_attempted">Answers given</string>
+    <string name="parent_correct">Correct</string>
+    <string name="parent_incorrect">Incorrect</string>
+    <string name="parent_unclear">Unclear audio (not counted)</string>
+    <string name="parent_accuracy">Accuracy</string>
+    <string name="parent_time_today">Learning time today</string>
+    <string name="parent_time_of_limit">%1$d of %2$d min</string>
+    <string name="parent_language_progress">Progress by language</string>
+    <string name="parent_correct_of">%1$d correct of %2$d</string>
+    <string name="parent_category_accuracy">Accuracy by topic</string>
+    <string name="parent_frequently_missed">Often missed</string>
+    <string name="parent_nothing_missed">Nothing missed often – great!</string>
+    <string name="category_progress_title">Topic progress</string>
+    <string name="progress_not_started">Not started yet</string>
+    <string name="progress_line">%1$d/%2$d learned · %3$d ⭐ · %4$d sessions · %5$d/%6$d correct</string>
+    <string name="history_title">Learning history</string>
+    <string name="history_line">%1$d/%2$d correct · %3$d retries · %4$d unclear · %5$d ⭐ · %6$d min · %7$s</string>
+
+    <!-- parent settings -->
+    <string name="settings_title">Parent settings</string>
+    <string name="settings_time_limit">Daily learning time</string>
+    <string name="settings_no_limit">No limit</string>
+    <string name="settings_audio">Sound and voice</string>
+    <string name="settings_sound_effects">Sound effects</string>
+    <string name="settings_voice_prompts">Read questions aloud (offline voice)</string>
+    <string name="settings_voice_input">Speak answers using the microphone</string>
+    <string name="settings_learning_defaults">Learning defaults</string>
+    <string name="settings_language">App language</string>
+    <string name="settings_speech_status">Offline speech on this device</string>
+    <string name="settings_speech_available">✅ %1$s voice answers: %2$s</string>
+    <string name="settings_speech_unavailable">➖ %1$s voice answers: not available offline – listen-and-tap activities are used instead.</string>
+    <string name="settings_tts_available">✅ %1$s read-aloud: offline voice installed</string>
+    <string name="settings_tts_unavailable">➖ %1$s read-aloud: no offline voice – prompts are shown as text.</string>
+    <string name="settings_speech_note">Recognition is tuned for short answers but children\'s voices can still be misheard. Unclear answers never count against your child.</string>
+    <string name="settings_open_permissions">Microphone permission settings</string>
+
+    <!-- privacy & data -->
+    <string name="privacy_title">Privacy and data</string>
+    <string name="privacy_backup">Local backup</string>
+    <string name="privacy_backup_body">Save a copy of all profiles and progress as a file on this device (you choose where).</string>
+    <string name="privacy_export">Export data</string>
+    <string name="privacy_export_done">Backup saved.</string>
+    <string name="privacy_export_failed">The backup could not be saved.</string>
+    <string name="privacy_delete_section">Delete data</string>
+    <string name="privacy_delete_body">Remove every child profile, all progress and all settings from this device. Learning content stays installed.</string>
+    <string name="privacy_delete_all">Delete all data</string>
+    <string name="privacy_delete_confirm1">Are you sure? This cannot be undone.</string>
+    <string name="privacy_delete_confirm2">Last check: delete everything now?</string>
+    <string name="privacy_reset_child">Reset progress</string>
+    <string name="privacy_licenses">Licences of bundled content</string>
+</resources>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_back">واپس</string>
+    <string name="action_cancel">منسوخ کریں</string>
+    <string name="action_continue">آگے چلیں</string>
+    <string name="action_save">محفوظ کریں</string>
+    <string name="action_start">شروع کریں</string>
+    <string name="action_home">گھر</string>
+    <string name="action_edit">تبدیل کریں</string>
+    <string name="action_delete">حذف کریں</string>
+    <string name="action_confirm">جی ہاں، جاری رکھیں</string>
+    <string name="minutes_short">%1$d منٹ</string>
+
+    <string name="splash_failed">اسباق لوڈ کرتے ہوئے مسئلہ ہوا: %1$s</string>
+    <string name="onboarding_welcome_title">لٹل لرنرز میں خوش آمدید!</string>
+    <string name="onboarding_welcome_body">آپ کا بچہ تصویروں، آوازوں اور اپنی آواز کے ذریعے انگریزی اور اردو سیکھے گا – ہُوٹ اُلّو کے ساتھ۔</string>
+    <string name="onboarding_for_parents">والدین کے لیے چند آسان مراحل</string>
+    <string name="onboarding_privacy_title">ہمارا رازداری کا وعدہ</string>
+    <string name="onboarding_language_title">ایپ کون سی زبان استعمال کرے؟</string>
+    <string name="onboarding_limit_title">بچہ روزانہ کتنی دیر سیکھ سکتا ہے؟</string>
+    <string name="onboarding_limit_body">وقت پورا ہونے پر ہُوٹ وقفے کا مشورہ دے گا۔ آپ یہ کسی بھی وقت والدین کی ترتیبات میں بدل سکتے ہیں۔</string>
+    <string name="onboarding_gate_body">والدین کے حصے ایک بڑوں والے سوال سے محفوظ ہیں، تاکہ بچے ترتیبات نہ بدل سکیں۔</string>
+    <string name="onboarding_add_child">اپنا بچہ شامل کریں</string>
+
+    <string name="privacy_point_offline">مکمل طور پر آف لائن کام کرتی ہے – ایپ کو انٹرنیٹ کی اجازت نہیں ہے۔</string>
+    <string name="privacy_point_no_account">کوئی اکاؤنٹ نہیں، کوئی سائن اِن نہیں، کوئی کلاؤڈ نہیں۔</string>
+    <string name="privacy_point_mic">مائیکروفون صرف تب استعمال ہوتا ہے جب بچہ مائیک کا بٹن دبائے۔</string>
+    <string name="privacy_point_no_audio_saved">آواز اسی آلے پر پروسیس ہوتی ہے اور کبھی محفوظ یا کہیں بھیجی نہیں جاتی۔</string>
+    <string name="privacy_point_no_ads">کوئی اشتہار نہیں، کوئی ٹریکنگ نہیں، ایپ سے باہر کوئی لنک نہیں۔</string>
+    <string name="privacy_point_local_data">پیش رفت صرف اسی آلے پر محفوظ ہوتی ہے۔ آپ اسے کسی بھی وقت ایکسپورٹ یا حذف کر سکتے ہیں۔</string>
+
+    <string name="gate_title">صرف بڑوں کے لیے</string>
+    <string name="gate_wrong">درست نہیں – دوبارہ کوشش کریں۔</string>
+
+    <string name="profiles_title">کون سیکھ رہا ہے؟</string>
+    <string name="profiles_who">السلام علیکم! شروع کرنے کے لیے اپنی تصویر کو چھوئیں۔</string>
+    <string name="profiles_add">بچہ شامل کریں</string>
+    <string name="profile_create_title">نیا طالب علم</string>
+    <string name="profile_edit_title">طالب علم میں تبدیلی</string>
+    <string name="profile_name">بچے کا نام</string>
+    <string name="profile_avatar">تصویر چنیں</string>
+    <string name="profile_age">عمر</string>
+    <string name="profile_age_value">عمر %1$d</string>
+    <string name="profile_language">سیکھنے کی زبان</string>
+    <string name="manage_profiles_title">بچوں کے پروفائل</string>
+    <string name="confirm_delete_child_title">%1$s کو حذف کریں؟</string>
+    <string name="confirm_delete_child_body">اس سے پروفائل اور اس کی تمام پیش رفت، تاریخ اور انعامات اس آلے سے ہمیشہ کے لیے حذف ہو جائیں گے۔</string>
+    <string name="confirm_reset_child_title">%1$s کی پیش رفت دوبارہ شروع کریں؟</string>
+    <string name="confirm_reset_child_body">ستارے، انعامات اور سیکھنے کی تاریخ ختم ہو جائے گی۔ پروفائل باقی رہے گا۔</string>
+
+    <string name="language_title">زبان</string>
+    <string name="language_prompt">اپنی زبان چنیں!</string>
+
+    <string name="parent_area">والدین کا حصہ</string>
+    <string name="home_greeting">السلام علیکم %1$s! آج ہم کیا سیکھیں گے؟</string>
+    <string name="home_surprise">سرپرائز مکس</string>
+    <string name="home_all">تمام موضوعات</string>
+    <string name="break_title">وقفے کا وقت!</string>
+    <string name="break_body">آج آپ نے بہت کچھ سیکھا۔ کل پھر کھیلیں گے!</string>
+    <string name="break_parent_unlock">بڑے: مزید %1$d منٹ کی اجازت دیں</string>
+    <string name="categories_title">تمام موضوعات</string>
+    <string name="categories_all">سب (%1$d)</string>
+
+    <string name="config_questions">سوالات کی تعداد</string>
+    <string name="config_difficulty">مشکل کی سطح</string>
+    <string name="config_range">گنتی</string>
+    <string name="config_custom_range">یا اپنی مرضی کی حد چنیں:</string>
+    <string name="config_language">زبان</string>
+    <string name="config_practice">مشق</string>
+    <string name="config_revision">دہرائی (%1$d)</string>
+    <string name="config_voice_on">🎤 اس زبان میں بول کر جواب دینا آف لائن دستیاب ہے۔</string>
+    <string name="config_voice_off">👆 اس آلے پر اس زبان میں بولنا آف لائن دستیاب نہیں – بچہ سن کر جواب چنے گا۔</string>
+    <string name="difficulty_easy">آسان</string>
+    <string name="difficulty_medium">درمیانہ</string>
+    <string name="difficulty_hard">مشکل</string>
+
+    <string name="learning_question_progress">%1$d / %2$d</string>
+    <string name="learning_listen">سنیں</string>
+    <string name="learning_tap_to_speak">مائیک دبائیں اور اپنا جواب بولیں</string>
+    <string name="learning_listening">میں سن رہا ہوں…</string>
+    <string name="learning_done">ہو گیا</string>
+    <string name="learning_cancel">منسوخ</string>
+    <string name="learning_tap_instead">جواب کو چھو کر بتائیں</string>
+    <string name="learning_try_again">پھر کوشش کریں</string>
+    <string name="learning_next">اگلا</string>
+    <string name="learning_i_heard">میں نے سنا: \"%1$s\"</string>
+    <string name="learning_empty">یہاں ابھی مشق کے لیے کچھ نہیں ہے۔</string>
+    <string name="learning_mic_blocked">مائیکروفون بند ہے، اس لیے ہم جواب چھو کر دیں گے۔ کوئی بڑا اسے والدین کی ترتیبات میں چالو کر سکتا ہے۔</string>
+    <string name="learning_mic_rationale_title">ہُوٹ آپ کی آواز سننا چاہتا ہے!</string>
+    <string name="learning_mic_rationale_body">کسی بڑے سے کہیں کہ \"اجازت دیں\" دبائیں تاکہ آپ جواب بول سکیں۔ آپ کی آواز اسی آلے پر رہتی ہے۔</string>
+    <string name="learning_mic_allow">دوبارہ پوچھیں</string>
+
+    <string name="results_title">شاباش!</string>
+    <string name="results_attempted">جواب دیے گئے سوالات</string>
+    <string name="results_correct">درست جوابات</string>
+    <string name="results_retries">اضافی کوششیں</string>
+    <string name="results_stars">حاصل کردہ ستارے</string>
+    <string name="results_progress">موضوع میں پیش رفت</string>
+    <string name="results_new_rewards">نئے انعامات!</string>
+    <string name="results_play_again">پھر کھیلیں</string>
+
+    <string name="rewards_title">میرے انعامات</string>
+    <string name="rewards_owl">آپ نے %1$d انعامات جمع کیے ہیں۔ زبردست!</string>
+    <string name="rewards_next_milestone">اگلا ہدف: %1$d ستارے</string>
+    <string name="rewards_stickers">اسٹیکر</string>
+    <string name="rewards_badges">بیج</string>
+    <string name="rewards_trophies">ٹرافیاں</string>
+    <string name="rewards_milestones">ستاروں کے سنگِ میل</string>
+
+    <string name="parent_dashboard_title">والدین کا ڈیش بورڈ</string>
+    <string name="parent_no_data">ابھی کوئی سرگرمی نہیں – پیش رفت دیکھنے کے لیے ایک سبق شروع کریں۔</string>
+    <string name="parent_summary">خلاصہ</string>
+    <string name="parent_attempted">دیے گئے جوابات</string>
+    <string name="parent_correct">درست</string>
+    <string name="parent_incorrect">غلط</string>
+    <string name="parent_unclear">غیر واضح آواز (شمار نہیں)</string>
+    <string name="parent_accuracy">درستی</string>
+    <string name="parent_time_today">آج سیکھنے کا وقت</string>
+    <string name="parent_time_of_limit">%2$d میں سے %1$d منٹ</string>
+    <string name="parent_language_progress">زبان کے لحاظ سے پیش رفت</string>
+    <string name="parent_correct_of">%2$d میں سے %1$d درست</string>
+    <string name="parent_category_accuracy">موضوع کے لحاظ سے درستی</string>
+    <string name="parent_frequently_missed">اکثر چھوٹ جانے والے</string>
+    <string name="parent_nothing_missed">کچھ بھی بار بار نہیں چھوٹا – بہت خوب!</string>
+    <string name="category_progress_title">موضوعات کی پیش رفت</string>
+    <string name="progress_not_started">ابھی شروع نہیں ہوا</string>
+    <string name="progress_line">%1$d/%2$d سیکھے · %3$d ⭐ · %4$d سبق · %5$d/%6$d درست</string>
+    <string name="history_title">سیکھنے کی تاریخ</string>
+    <string name="history_line">%1$d/%2$d درست · %3$d دوبارہ · %4$d غیر واضح · %5$d ⭐ · %6$d منٹ · %7$s</string>
+
+    <string name="settings_title">والدین کی ترتیبات</string>
+    <string name="settings_time_limit">روزانہ سیکھنے کا وقت</string>
+    <string name="settings_no_limit">کوئی حد نہیں</string>
+    <string name="settings_audio">آواز</string>
+    <string name="settings_sound_effects">صوتی اثرات</string>
+    <string name="settings_voice_prompts">سوالات بلند آواز میں پڑھیں (آف لائن آواز)</string>
+    <string name="settings_voice_input">مائیکروفون سے جواب بولیں</string>
+    <string name="settings_learning_defaults">سیکھنے کی بنیادی ترتیبات</string>
+    <string name="settings_language">ایپ کی زبان</string>
+    <string name="settings_speech_status">اس آلے پر آف لائن آواز</string>
+    <string name="settings_speech_available">✅ %1$s میں بول کر جواب: %2$s</string>
+    <string name="settings_speech_unavailable">➖ %1$s میں بول کر جواب: آف لائن دستیاب نہیں – سن کر چننے والی سرگرمیاں استعمال ہوں گی۔</string>
+    <string name="settings_tts_available">✅ %1$s میں پڑھ کر سنانا: آف لائن آواز موجود ہے</string>
+    <string name="settings_tts_unavailable">➖ %1$s میں پڑھ کر سنانا: آف لائن آواز نہیں – سوالات تحریر میں دکھائے جائیں گے۔</string>
+    <string name="settings_speech_note">پہچان مختصر جوابات کے لیے بنائی گئی ہے لیکن بچوں کی آواز کبھی کبھی غلط سنی جا سکتی ہے۔ غیر واضح جواب کبھی بچے کے خلاف شمار نہیں ہوتے۔</string>
+    <string name="settings_open_permissions">مائیکروفون کی اجازت کی ترتیبات</string>
+
+    <string name="privacy_title">رازداری اور ڈیٹا</string>
+    <string name="privacy_backup">مقامی بیک اپ</string>
+    <string name="privacy_backup_body">تمام پروفائلز اور پیش رفت کی ایک کاپی اسی آلے پر فائل کی صورت میں محفوظ کریں (جگہ آپ چنیں)۔</string>
+    <string name="privacy_export">ڈیٹا ایکسپورٹ کریں</string>
+    <string name="privacy_export_done">بیک اپ محفوظ ہو گیا۔</string>
+    <string name="privacy_export_failed">بیک اپ محفوظ نہیں ہو سکا۔</string>
+    <string name="privacy_delete_section">ڈیٹا حذف کریں</string>
+    <string name="privacy_delete_body">اس آلے سے تمام بچوں کے پروفائل، پیش رفت اور ترتیبات حذف کریں۔ سیکھنے کا مواد موجود رہے گا۔</string>
+    <string name="privacy_delete_all">تمام ڈیٹا حذف کریں</string>
+    <string name="privacy_delete_confirm1">کیا آپ کو یقین ہے؟ یہ واپس نہیں ہو سکتا۔</string>
+    <string name="privacy_delete_confirm2">آخری تصدیق: کیا سب کچھ ابھی حذف کر دیں؟</string>
+    <string name="privacy_reset_child">پیش رفت دوبارہ شروع کریں</string>
+    <string name="privacy_licenses">شامل مواد کے لائسنس</string>
+</resources>

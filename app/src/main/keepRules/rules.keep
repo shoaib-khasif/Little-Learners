@@ -1,0 +1,8 @@
+# R8 keep rules for Little Learners.
+# AGP combines all keep rule files in src/main/keepRules.
+
+# Vosk calls into native code through JNA, which uses reflection on these classes.
+-keep class com.sun.jna.** { *; }
+-keep class * implements com.sun.jna.** { *; }
+-keep class org.vosk.** { *; }
+-dontwarn java.awt.**
