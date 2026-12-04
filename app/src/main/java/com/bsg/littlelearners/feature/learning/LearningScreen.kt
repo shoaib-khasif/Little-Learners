@@ -74,12 +74,14 @@ import com.bsg.littlelearners.domain.model.LearningQuestion
 import com.bsg.littlelearners.feature.results.SessionResultsContent
 
 @Composable
-fun LearningRoute(viewModel: LearningViewModel, onExit: () -> Unit, onPlayAgain: () -> Unit) {
+fun LearningRoute(viewModel: LearningViewModel, onExit: () -> Unit, onGoHome: () -> Unit) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     LearningScreen(
         state = state,
         onExit = onExit,
-        onPlayAgain = onPlayAgain,
+        onGoHome = onGoHome,
+        // Restarting in place (same category/settings, fresh questions) – not a navigation action.
+        onPlayAgain = viewModel::playAgain,
         onPlayPrompt = viewModel::playPrompt,
         onStartListening = viewModel::startListening,
         onFinishListening = viewModel::finishListening,
@@ -96,6 +98,7 @@ fun LearningRoute(viewModel: LearningViewModel, onExit: () -> Unit, onPlayAgain:
 fun LearningScreen(
     state: LearningUiState,
     onExit: () -> Unit,
+    onGoHome: () -> Unit,
     onPlayAgain: () -> Unit,
     onPlayPrompt: () -> Unit,
     onStartListening: () -> Unit,
@@ -113,7 +116,7 @@ fun LearningScreen(
     when (state.phase) {
         LearningPhase.LOADING -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
         LearningPhase.EMPTY -> EmptyState(onExit)
-        LearningPhase.COMPLETE -> state.results?.let { SessionResultsContent(state.categoryTitle, it, accent, onPlayAgain, onExit) }
+        LearningPhase.COMPLETE -> state.results?.let { SessionResultsContent(state.categoryTitle, it, accent, onPlayAgain, onGoHome) }
         else -> Box(Modifier.fillMaxSize()) {
             Column(Modifier.fillMaxSize().padding(horizontal = 16.dp).navigationBarsPadding()) {
                 TopRow(state, accent, onExit)

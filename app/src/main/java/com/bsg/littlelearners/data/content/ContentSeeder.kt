@@ -163,7 +163,7 @@ class ContentSeeder @Inject constructor(
             ActivityType.COUNT_OBJECTS to ("Count the objects" to "چیزیں گنیں"),
             ActivityType.IDENTIFY_SOUND to ("Identify the sound" to "آواز پہچانیں"),
             ActivityType.COMPLETE_WORD to ("Complete the word" to "لفظ مکمل کریں"),
-            ActivityType.PRONOUNCE_LETTER to ("Pronounce the letter" to "حرف بولیں"),
+            ActivityType.PRONOUNCE_LETTER to ("Listen and choose the letter" to "سن کر حرف چنیں"),
             ActivityType.RECITE_RHYME to ("Recite the rhyme" to "نظم سنائیں"),
             ActivityType.SPEAK_SENTENCE to ("Speak the sentence" to "جملہ بولیں"),
         )

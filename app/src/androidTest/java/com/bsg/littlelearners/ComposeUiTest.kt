@@ -46,7 +46,7 @@ class ComposeUiTest {
         compose.setContent {
             LocalizedApp(AppLanguage.EN) {
                 LearningScreen(
-                    state = state, onExit = {}, onPlayAgain = {}, onPlayPrompt = {}, onStartListening = {}, onFinishListening = {},
+                    state = state, onExit = {}, onGoHome = {}, onPlayAgain = {}, onPlayPrompt = {}, onStartListening = {}, onFinishListening = {},
                     onCancelListening = {}, onMicDenied = {}, onTapInstead = onTapInstead, onOption = onOption, onTryAgain = onTryAgain, onNext = {},
                 )
             }
@@ -108,7 +108,7 @@ class ComposeUiTest {
             LocalizedApp(AppLanguage.UR) {
                 LearningScreen(
                     state = LearningUiState(phase = LearningPhase.ANSWERING, question = question.copy(language = AppLanguage.UR, instruction = "یہ کون سا جانور ہے؟"), total = 5, voiceMode = true),
-                    onExit = {}, onPlayAgain = {}, onPlayPrompt = {}, onStartListening = {}, onFinishListening = {},
+                    onExit = {}, onGoHome = {}, onPlayAgain = {}, onPlayPrompt = {}, onStartListening = {}, onFinishListening = {},
                     onCancelListening = {}, onMicDenied = {}, onTapInstead = {}, onOption = {}, onTryAgain = {}, onNext = {},
                 )
             }

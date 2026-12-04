@@ -121,11 +121,7 @@ fun AppNavHost() {
                 LearningRoute(
                     hiltViewModel<LearningViewModel, LearningViewModel.Factory>(creationCallback = { it.create(key) }),
                     onExit = { back() },
-                    // Replace the finished session with a fresh one (new random questions).
-                    onPlayAgain = {
-                        back()
-                        go(key.copy())
-                    },
+                    onGoHome = { resetTo(Route.Home) },
                 )
             }
             entry<Route.Rewards> { RewardsScreen(hiltViewModel<RewardsViewModel>()) { back() } }

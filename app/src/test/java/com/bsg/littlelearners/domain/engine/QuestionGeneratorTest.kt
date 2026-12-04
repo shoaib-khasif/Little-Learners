@@ -3,8 +3,12 @@ package com.bsg.littlelearners.domain.engine
 import com.bsg.littlelearners.TestData
 import com.bsg.littlelearners.domain.model.ActivityType
 import com.bsg.littlelearners.domain.model.AppLanguage
+import com.bsg.littlelearners.domain.model.Category
+import com.bsg.littlelearners.domain.model.CategoryGroup
+import com.bsg.littlelearners.domain.model.ContentItem
 import com.bsg.littlelearners.domain.model.Difficulty
 import com.bsg.littlelearners.domain.model.InputMode
+import com.bsg.littlelearners.domain.model.LocalizedText
 import com.bsg.littlelearners.domain.model.NumberRange
 import com.bsg.littlelearners.domain.model.SessionMode
 import com.bsg.littlelearners.domain.model.SessionRequest
@@ -133,6 +137,22 @@ class QuestionGeneratorTest {
         assertTrue(q.none { it.activity == ActivityType.IDENTIFY_SOUND })
     }
 
+    @Test fun `numbers without audio count objects instead of a trivial same-digit match`() {
+        val numbers = TestData.categories().first { it.first.isNumberGenerator }.first
+        val questions = generator.generate(
+            request(SessionSize.TWENTY, audio = false, categoryId = numbers.id, range = NumberRange.ONE_TO_TEN), numbers, emptyList(),
+        )
+        // Within 1-10 COUNT_OBJECTS is always a valid substitute, so the digit should never be shown
+        // as the question and then repeated, unchanged, among the tap options.
+        assertTrue(questions.none { it.activity == ActivityType.IDENTIFY_IMAGE })
+        assertTrue(questions.any { it.activity == ActivityType.COUNT_OBJECTS })
+        questions.filter { it.activity == ActivityType.COUNT_OBJECTS }.forEach { q ->
+            assertEquals(q.correctAnswer.toInt(), q.visual?.count)
+            assertEquals(q.correctAnswer, q.visual?.count?.toString())
+            assertTrue(q.visual?.text == null)
+        }
+    }
+
     @Test fun `empty content produces an empty session rather than fake questions`() {
         assertTrue(generator.generate(request(), TestData.simpleCategory(), emptyList()).isEmpty())
     }
@@ -168,5 +188,83 @@ class QuestionGeneratorTest {
                 }
             }
         }
+    }
+
+    // ------------------------------------------------------------------ PRONOUNCE_LETTER (hear + tap, no speaking)
+
+    private fun letterCategory(language: AppLanguage?) = Category(
+        id = "letters", group = CategoryGroup.FOUNDATIONAL, title = LocalizedText("Letters", "حروف"),
+        description = LocalizedText("", ""), emoji = "🔤", colorHex = "#FF7043", displayOrder = 1,
+        fixedLanguage = language, generator = null, activities = listOf(ActivityType.PRONOUNCE_LETTER),
+        prompt = LocalizedText("Which letter is this?", "یہ کون سا حرف ہے؟"),
+    )
+
+    /** B/D/P are grouped as commonly confused in CONFUSABLE_EN; M and H are not. */
+    private fun englishLetterItems() = listOf("B", "D", "P", "M", "H").mapIndexed { i, letter ->
+        ContentItem(id = (i + 1).toLong(), categoryId = "letters", answer = LocalizedText(letter, letter), emoji = "🍎", displayEn = letter, displayUr = letter)
+    }
+
+    /** Urdu items where the glyph (displayUr) and the letter's spoken name (answer) deliberately differ. */
+    private fun urduLetterItems() = listOf(
+        "ب" to "بے", "پ" to "پے", "ت" to "تے", "م" to "میم", "و" to "واؤ",
+    ).mapIndexed { i, (glyph, name) ->
+        ContentItem(id = (i + 1).toLong(), categoryId = "letters", answer = LocalizedText(name, name), displayEn = glyph, displayUr = glyph)
+    }
+
+    @Test fun `pronounce-letter questions never show the character and never require speaking`() {
+        val questions = generator.generate(request(SessionSize.FIVE, categoryId = "letters"), letterCategory(AppLanguage.EN), englishLetterItems())
+        assertTrue(questions.all { it.visual == null })
+        assertTrue(questions.all { it.inputMode == InputMode.TAP })
+        assertTrue(questions.all { it.activity == ActivityType.PRONOUNCE_LETTER })
+    }
+
+    @Test fun `pronounce-letter stays tap-only even when voice recognition is available`() {
+        val questions = generator.generate(request(SessionSize.FIVE, categoryId = "letters", voice = true), letterCategory(AppLanguage.EN), englishLetterItems())
+        assertTrue(questions.all { it.inputMode == InputMode.TAP })
+    }
+
+    @Test fun `pronounce-letter options show the letter text, not an emoji picture`() {
+        val questions = generator.generate(request(SessionSize.FIVE, categoryId = "letters"), letterCategory(AppLanguage.EN), englishLetterItems())
+        questions.forEach { q ->
+            assertTrue(q.options.all { it.visual == null })
+            assertTrue(q.options.all { it.label in listOf("B", "D", "P", "M", "H") })
+        }
+    }
+
+    @Test fun `urdu letter options show the glyph, not the letter's spoken name`() {
+        val items = urduLetterItems()
+        val questions = generator.generate(request(SessionSize.TWENTY, categoryId = "letters"), letterCategory(AppLanguage.UR), items)
+        questions.forEach { q ->
+            val glyph = items.first { it.key == q.correctOptionId }.display(AppLanguage.UR)
+            assertTrue(q.options.any { it.id == q.correctOptionId && it.label == glyph })
+            // speakText (what the speaker icon reads aloud) is the letter's NAME, not the bare glyph.
+            assertNotEquals(glyph, q.speakText)
+        }
+    }
+
+    @Test fun `hard difficulty prefers a commonly confused letter as a distractor`() {
+        val items = englishLetterItems()
+        val b = items.first { it.answer.en == "B" }
+        val (options, _) = generator.letterOptions(b, items, AppLanguage.EN, count = 3, difficulty = Difficulty.HARD)
+        val distractorLabels = options.filter { it.id != b.key }.map { it.label }
+        assertTrue(distractorLabels.containsAll(listOf("D", "P")))
+    }
+
+    @Test fun `easy difficulty still produces valid distinct options without forcing confusable letters`() {
+        val items = englishLetterItems()
+        val b = items.first { it.answer.en == "B" }
+        repeat(20) {
+            val (options, correct) = generator.letterOptions(b, items, AppLanguage.EN, count = 3, difficulty = Difficulty.EASY)
+            assertEquals(3, options.size)
+            assertEquals(1, options.count { it.id == correct })
+        }
+    }
+
+    @Test fun `without any audio, pronounce-letter falls back to showing the glyph instead of a blank card`() {
+        val questions = generator.generate(
+            request(SessionSize.FIVE, categoryId = "letters", audio = false), letterCategory(AppLanguage.EN), englishLetterItems(),
+        )
+        assertTrue(questions.all { it.activity == ActivityType.IDENTIFY_IMAGE })
+        assertTrue(questions.all { it.visual?.text != null })
     }
 }

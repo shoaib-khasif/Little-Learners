@@ -44,6 +44,8 @@ import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -213,5 +215,38 @@ class LearningViewModelTest {
     @Test fun `unknown category shows the empty state instead of fake questions`() {
         val vm = viewModel("does_not_exist")
         assertEquals(LearningPhase.EMPTY, await(vm) { it.phase != LearningPhase.LOADING }.phase)
+    }
+
+    @Test fun `playAgain starts a brand-new session instead of reusing the finished one`() {
+        val vm = viewModel()
+
+        fun playThroughToCompletion(): LearningUiState {
+            val total = await(vm) { it.phase == LearningPhase.ANSWERING }.total
+            repeat(total) { i ->
+                onMain { vm.startListening() }
+                await(vm) { it.phase == LearningPhase.FEEDBACK && it.index == i }
+                onMain { vm.next() }
+            }
+            return await(vm) { it.phase == LearningPhase.COMPLETE }
+        }
+
+        val first = playThroughToCompletion()
+        assertEquals(3, first.results?.stars)
+
+        onMain { vm.playAgain() }
+        val restarted = await(vm) { it.phase == LearningPhase.ANSWERING }
+        assertEquals(0, restarted.index)
+        assertNull(restarted.results)
+        assertNotNull(restarted.question)
+
+        val second = playThroughToCompletion()
+        assertEquals(3, second.results?.stars)
+
+        // Two full sessions, each with its own attempts – not the first session's data reused/doubled.
+        runBlocking {
+            assertEquals(2, db.sessionDao().getAllSessions(profileId).size)
+            assertEquals(10, db.sessionDao().getAllAttempts(profileId).size)
+            assertEquals(6, db.sessionDao().getTotalStars(profileId))
+        }
     }
 }

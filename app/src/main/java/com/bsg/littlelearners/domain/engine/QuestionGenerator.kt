@@ -157,13 +157,24 @@ class QuestionGenerator(private val random: Random = Random.Default) {
         var activity = requested
         if (requested.usesVoice && !voice) activity = tapFallbackFor(requested, item, language, request.audioAvailable)
         if (activity == ActivityType.IDENTIFY_SOUND && !request.audioAvailable) activity = ActivityType.IDENTIFY_IMAGE
+        // No speaker available at all: fall back to showing the glyph so the child isn't left
+        // with a blank card. For English (where the glyph IS the answer) this becomes a simple
+        // "find the same letter" match below; for Urdu (glyph != letter name) it becomes a real
+        // glyph -> name matching exercise.
+        if (activity == ActivityType.PRONOUNCE_LETTER && !request.audioAvailable) activity = ActivityType.IDENTIFY_IMAGE
 
         // A picture question whose picture IS the answer text ("A" -> options "A","B") would be a
-        // giveaway. Turn it into hear-and-find when audio exists, otherwise a matching exercise.
+        // giveaway. Turn it into hear-and-find when audio exists. Without audio, numbers have a much
+        // better tap-only alternative (count the objects) than a trivial "find the identical digit"
+        // match, so prefer that; only fall back to the trivial match when nothing else applies.
         var matching = false
         val visualText = visualOf(item, language).text
         if (activity == ActivityType.IDENTIFY_IMAGE && visualText != null && sameText(visualText, answer)) {
-            if (request.audioAvailable) activity = ActivityType.IDENTIFY_SOUND else matching = true
+            activity = when {
+                request.audioAvailable -> ActivityType.IDENTIFY_SOUND
+                category.isNumberGenerator && isApplicable(ActivityType.COUNT_OBJECTS, item, language, request.difficulty) -> ActivityType.COUNT_OBJECTS
+                else -> { matching = true; activity }
+            }
         }
 
         val inputMode = if (voice && activity == requested) InputMode.VOICE else InputMode.TAP
@@ -184,12 +195,13 @@ class QuestionGenerator(private val random: Random = Random.Default) {
         val (options, correctId) = when (activity) {
             ActivityType.COUNT_OBJECTS -> numberOptions(item.count ?: 1, optionCount, request.difficulty, 1, maxCount(request.difficulty))
             ActivityType.IDENTIFY_SOUND -> pictureOptions(item, pool, language, optionCount)
+            ActivityType.PRONOUNCE_LETTER -> letterOptions(item, pool, language, optionCount, request.difficulty)
             else -> if (category.isNumberGenerator) numberOptions(item.numberValue ?: 0, optionCount, request.difficulty, request.numberRange.min, request.numberRange.max)
             else labelOptions(item, pool, language, optionCount)
         }
 
         val visual: QuestionVisual? = when (activity) {
-            ActivityType.IDENTIFY_SOUND -> null
+            ActivityType.IDENTIFY_SOUND, ActivityType.PRONOUNCE_LETTER -> null
             ActivityType.COUNT_OBJECTS -> QuestionVisual(emoji = item.emoji, count = item.count ?: 1)
             ActivityType.COMPLETE_WORD -> item.emoji?.let { QuestionVisual(emoji = it) }
             ActivityType.LISTEN_REPEAT -> visualOf(item, language).let { v -> if (v.text == null) v.copy(text = answer) else v }
@@ -282,6 +294,34 @@ class QuestionGenerator(private val random: Random = Random.Default) {
         return options to item.key
     }
 
+    /**
+     * Options for PRONOUNCE_LETTER (now a hear-it/tap-it activity, never spoken): shows the
+     * glyph/display text ([letterGlyph]), not the emoji picture used elsewhere, since the child is
+     * matching a sound to a written letter. On MEDIUM/HARD, distractors are preferentially letters
+     * that are commonly confused with the answer (shape or sound), per [CONFUSABLE_EN]/[CONFUSABLE_UR];
+     * on EASY they are unrelated letters, which is easier to tell apart.
+     */
+    internal fun letterOptions(item: ContentItem, pool: List<ContentItem>, language: AppLanguage, count: Int, difficulty: Difficulty): Pair<List<AnswerOption>, String> {
+        val mineGlyph = letterGlyph(item, language)
+        val confusable = if (difficulty == Difficulty.EASY) emptySet() else confusableGroupFor(language)[mineGlyph].orEmpty()
+        val candidates = pool.asSequence()
+            .filter { it.key != item.key }
+            .map { it to letterGlyph(it, language) }
+            .filter { (_, glyph) -> !sameText(glyph, mineGlyph) }
+            .distinctBy { (_, glyph) -> AnswerNormalizer.normalize(glyph) }
+            .toList()
+        val preferred = candidates.filter { (_, glyph) -> confusable.any { sameText(it, glyph) } }.shuffled(random)
+        val rest = candidates.shuffled(random)
+        val chosen = (preferred + rest).distinctBy { it.first.key }.take(count - 1)
+        val options = (chosen.map { (c, glyph) -> AnswerOption(id = c.key, label = glyph) } + AnswerOption(id = item.key, label = mineGlyph)).shuffled(random)
+        return options to item.key
+    }
+
+    /** The written letter: its display glyph (e.g. "A", "ب"), falling back to the answer text. */
+    private fun letterGlyph(item: ContentItem, language: AppLanguage): String = item.display(language) ?: item.answer(language)
+
+    private fun confusableGroupFor(language: AppLanguage): Map<String, Set<String>> = if (language == AppLanguage.EN) CONFUSABLE_EN else CONFUSABLE_UR
+
     private fun pictureOptions(item: ContentItem, pool: List<ContentItem>, language: AppLanguage, count: Int): Pair<List<AnswerOption>, String> {
         val mine = pictureOf(item, language)
         val distractors = pool.asSequence()
@@ -352,6 +392,27 @@ class QuestionGenerator(private val random: Random = Random.Default) {
 
         private val COUNTING_EMOJI = listOf("🍎", "⭐", "🎈", "🐟", "🌸", "🚗", "🍌", "⚽", "🐥", "🍪")
 
+        /** Letters that look or sound alike, used as preferred HARD/MEDIUM distractors. */
+        private fun confusableGroups(vararg groups: List<String>): Map<String, Set<String>> {
+            val map = HashMap<String, Set<String>>()
+            groups.forEach { group -> val set = group.toSet(); group.forEach { letter -> map[letter] = set - letter } }
+            return map
+        }
+
+        private val CONFUSABLE_EN: Map<String, Set<String>> = confusableGroups(
+            listOf("B", "D", "P"), listOf("C", "S"), listOf("E", "F"), listOf("M", "N"),
+            listOf("G", "J"), listOf("K", "Q"), listOf("U", "V", "W"), listOf("I", "Y"),
+            listOf("O", "Q"), listOf("T", "Z"),
+        )
+
+        /** Urdu letters grouped by shared base shape, differing only by dots – the classic confusion. */
+        private val CONFUSABLE_UR: Map<String, Set<String>> = confusableGroups(
+            listOf("ب", "پ", "ت", "ٹ", "ث"), listOf("ج", "چ", "ح", "خ"), listOf("د", "ڈ", "ذ"),
+            listOf("ر", "ڑ", "ز", "ژ"), listOf("س", "ش"), listOf("ص", "ض"), listOf("ط", "ظ"),
+            listOf("ع", "غ"), listOf("ف", "ق"), listOf("ک", "گ"), listOf("م", "ن", "ں"),
+            listOf("ہ", "ھ", "ء"), listOf("ی", "ے"),
+        )
+
         private val INSTR_MATCH = LocalizedText("Find the same one!", "ایک جیسا تلاش کریں!")
 
         val INSTRUCTIONS: Map<ActivityType, LocalizedText> = mapOf(
@@ -361,7 +422,7 @@ class QuestionGenerator(private val random: Random = Random.Default) {
             ActivityType.COUNT_OBJECTS to LocalizedText("How many can you count?", "آپ کتنے گن سکتے ہیں؟"),
             ActivityType.IDENTIFY_SOUND to LocalizedText("Listen! Which one is it?", "سنیں! یہ کون سا ہے؟"),
             ActivityType.COMPLETE_WORD to LocalizedText("What goes in the gap?", "خالی جگہ میں کیا آئے گا؟"),
-            ActivityType.PRONOUNCE_LETTER to LocalizedText("Say this letter!", "یہ حرف بولیں!"),
+            ActivityType.PRONOUNCE_LETTER to LocalizedText("Listen! Which letter is this?", "سنیں! یہ کون سا حرف ہے؟"),
             ActivityType.RECITE_RHYME to LocalizedText("Listen, then sing this line!", "سنیں، پھر یہ مصرع گائیں!"),
             ActivityType.SPEAK_SENTENCE to LocalizedText("Say this sentence!", "یہ جملہ بولیں!"),
         )

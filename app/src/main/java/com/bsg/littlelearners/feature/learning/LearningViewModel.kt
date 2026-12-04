@@ -400,6 +400,24 @@ class LearningViewModel @AssistedInject constructor(
         }
     }
 
+    /**
+     * Starts a brand-new session in the same category/settings (fresh random questions). This
+     * restarts in place rather than relying on navigation: [args] (and so the route/NavKey) is a
+     * data class, so popping and re-pushing an "equal" copy would hand back this same, already
+     * completed ViewModel instance from the nav host's ViewModelStore instead of a new one.
+     */
+    fun playAgain() {
+        if (_state.value.phase != LearningPhase.COMPLETE) return
+        autoAdvanceJob?.cancel()
+        listenJob?.cancel()
+        completed = false
+        engine = null
+        handle = null
+        attemptsOnQuestion = 0
+        _state.update { LearningUiState(phase = LearningPhase.LOADING) }
+        viewModelScope.launch { load() }
+    }
+
     private fun effect(effect: SoundEffect) {
         if (soundEffects) audio.effect(effect)
     }

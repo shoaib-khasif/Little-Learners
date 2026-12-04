@@ -10,7 +10,10 @@ permission**.
 * **21 learning categories** in 5 groups (Foundations, Objects & World, Language, Listen & Speak,
   Life Skills), all driven by one reusable learning engine and a bundled content file.
 * **9 activity types**: identify the picture, speak the answer, listen & repeat, count objects,
-  identify the sound, complete the word, pronounce the letter, recite a rhyme line, speak a sentence.
+  identify the sound, complete the word, pronounce the letter (English/Urdu alphabets: hear the
+  letter and tap the matching glyph from a few choices — no character shown up front and no
+  speaking required, since letter names are easy to mishear/mispronounce for young children),
+  recite a rhyme line, speak a sentence.
 * Sessions of **5 / 10 / 20** questions, three difficulty levels, number ranges **1–10, 1–20,
   1–50, 1–100 or custom**, practice / **revision of missed items** / random "Surprise mix".
 * **Offline speech recognition** (English, bundled Vosk model) with a provider abstraction;

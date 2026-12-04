@@ -43,7 +43,7 @@ enum class ActivityType(val usesVoice: Boolean) {
     COUNT_OBJECTS(true),
     IDENTIFY_SOUND(false),
     COMPLETE_WORD(false),
-    PRONOUNCE_LETTER(true),
+    PRONOUNCE_LETTER(false),
     RECITE_RHYME(true),
     SPEAK_SENTENCE(true);
 

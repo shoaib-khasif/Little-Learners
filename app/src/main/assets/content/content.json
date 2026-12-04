@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "categories": [
     {
       "id": "alphabets_en",
@@ -11,7 +11,7 @@
       "displayOrder": 1,
       "fixedLanguage": "en",
       "generator": null,
-      "activities": ["PRONOUNCE_LETTER", "IDENTIFY_IMAGE", "LISTEN_REPEAT"],
+      "activities": ["PRONOUNCE_LETTER"],
       "promptEn": "Which letter is this?",
       "promptUr": "یہ کون سا حرف ہے؟",
       "items": [
@@ -53,7 +53,7 @@
       "displayOrder": 2,
       "fixedLanguage": "ur",
       "generator": null,
-      "activities": ["PRONOUNCE_LETTER", "IDENTIFY_IMAGE", "LISTEN_REPEAT"],
+      "activities": ["PRONOUNCE_LETTER"],
       "promptEn": "Which letter is this?",
       "promptUr": "یہ کون سا حرف ہے؟",
       "items": [
